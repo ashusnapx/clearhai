@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CLEAR HAI DESIGN SYSTEM (Apple-Grade Standard)
+   Trusted. Physical. Inevitable.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "SF Mono", "Menlo", "Monaco", "Courier New", monospace;
+
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem; /* 16px */
+  --radius-2xl: 1.5rem; /* 24px */
+}
+
+/* ── 1. Color Usage Law & Variables ── */
+:root {
+  /* NEUTRALS (90% of UI) */
+  /* Apple-style cool grays. Not pure black/white to reduce eye strain. */
+  --background: #ffffff;
+  --foreground: #1d1d1f; /* Apple Near-Black */
+
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
+
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+
+  /* SEMANTIC & BRAND (10% of UI) */
+  --primary: #1d1d1f; /* Primary Action (Black) */
+  --primary-foreground: #ffffff;
+
+  --secondary: #f5f5f7; /* Apple Secondary Background (Light Gray) */
+  --secondary-foreground: #1d1d1f;
+
+  --muted: #f5f5f7;
+  --muted-foreground: #86868b; /* Apple Subtext Gray */
+
+  --accent: #0071e3; /* Apple Blue (Interactive) */
+  --accent-foreground: #ffffff;
+
+  --destructive: #ff3b30; /* Apple Red */
+  --destructive-foreground: #ffffff;
+
+  --success: #34c759; /* Apple Green */
+  --warning: #ff9f0a; /* Apple Orange */
+
+  --border: #d2d2d7; /* Apple Border Gray */
+  --input: #d2d2d7;
+  --ring: #0071e3;
+
+  --radius: 0.75rem;
+
+  /* ── 2. Interaction Physics (The Secret Sauce) ── */
+  /* "Fast response, slow settle" */
+  --ease-out-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-in-out-apple: cubic-bezier(0.42, 0, 0.58, 1);
+
+  --duration-instant: 80ms; /* Press/Active */
+  --duration-fast: 200ms; /* Hover */
+  --duration-normal: 350ms; /* Transitions */
+  --duration-slow: 500ms; /* Modals */
+}
+
+/* ── True Dark Mode (Designed, Not Inverted) ── */
+:root[class~="dark"] {
+  --background: #000000; /* True Black for OLED */
+  --foreground: #f5f5f7;
+
+  --card: #1c1c1e; /* Apple Dark Gray Card */
+  --card-foreground: #f5f5f7;
+
+  --popover: #1c1c1e;
+  --popover-foreground: #f5f5f7;
+
+  --primary: #f5f5f7; /* White Action */
+  --primary-foreground: #000000;
+
+  --secondary: #1c1c1e;
+  --secondary-foreground: #f5f5f7;
+
+  --muted: #2c2c2e; /* Slightly lighter gray */
+  --muted-foreground: #86868b;
+
+  --accent: #0a84ff; /* Lighter Blue for Dark Mode */
+  --accent-foreground: #ffffff;
+
+  --destructive: #ff453a;
+  --destructive-foreground: #ffffff;
+
+  --border: #38383a; /* Subtle Border */
+  --input: #38383a;
+  --ring: #0a84ff;
+}
+
+/* ── 3. Base Reset ── */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color var(--duration-normal) var(--ease-out-apple),
+    color var(--duration-normal) var(--ease-out-apple);
+}
+
+/* ── 4. Typography Contract ── */
+/* Display: Emotional */
+.text-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em; /* Tight tracking */
+  line-height: 1.1;
+}
+
+/* Body: Calm */
+.text-body {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+
+/* Mono: Data/Money */
+.font-mono-numbers {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ── 5. Utility Classes ── */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+:root[class~="dark"] .glass {
+  background: rgba(28, 28, 30, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus Visible (Accessibility + Aesthetics) */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
